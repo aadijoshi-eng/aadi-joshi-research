@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,graphicx,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Bank Branch Network Contraction and Employer Startup Activity in North Carolina Counties, 2014–2023},pdfauthor={Aadi Joshi}}
+\graphicspath{{figures/}{../public/figures/}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{2}
+\newcommand{\citework}[2]{\hyperlink{ref-#1}{#2}}
+\newcommand{\note}[1]{\par{\small\raggedright #1\par}}
+\newcommand{\tabtitle}[2]{\par\medskip\hypertarget{tab-#1}{\textbf{Table #1.}} #2\par\nobreak}
+\newcommand{\chart}[5]{\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#1\linewidth]{#2}\par
+\refstepcounter{figure}\label{#3}\small\textbf{Figure \thefigure.} #4\par
+\raggedright #5\par\end{minipage}\par}
+\newcommand{\tightrows}{\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{3pt}}
+\begin{document}
+\begin{center}
+\vspace*{0.35in}
+{\LARGE Bank Branch Network Contraction and Employer\\[4pt]
+Startup Activity in North Carolina Counties,\\[4pt]2014--2023\par}
+\vspace{13pt}
+{\large Aadi Joshi\par}
+North Carolina Banking \& Startup Opportunity Atlas\\[4pt]
+October 4, 2026 \quad $\cdot$ \quad Revised December 21, 2026
+\end{center}
+\bigskip
+\begin{abstract}
+I studied whether employer startup rates tended to rise or fall as the number of bank branches per resident changed. North Carolina lost 556 full-service branches between 2013 and 2022, a decline of 21.8\%. I matched federal banking and economic data with Census records for all 100 counties from 2014 through 2023. Five startup counts were withheld, leaving 995 county-years in my main regression.
+
+I used county and year fixed effects to compare each county with itself over time while accounting for common changes across years. I also controlled for unemployment, population and income per person. In the main model, one additional branch per 10,000 residents was associated with 1.823 fewer establishments at new employer firms per 1,000 establishments active the previous year. The 95\% confidence interval ran from $-5.412$ to $1.767$.
+
+The June branch count fell inside the March-to-March period in which the Census Bureau measured startups. When I used branch counts and controls from a year earlier, the estimate was $+2.028$ (95\% confidence interval $-1.383$ to $5.439$). That change also removed the first year, leaving 895 observations. I cannot attribute the reversal to timing alone.
+
+Both intervals include zero. I could not establish the direction of the association or determine how a branch closure affected local startups.
+\end{abstract}
+\vspace{1.5em}
+\note{\textbf{Authorship and assistance.} I wrote the original manuscript and used generative AI to help revise the text, explain the mathematics and check the calculations and layout. I take responsibility for the analysis and conclusions.}
+\vfill
+\hrule\medskip
+\note{\textbf{Working paper.} This revision follows the November 7, 2026 manuscript. The analysis is provisional and has not been peer reviewed. Appendix~\ref{rep} explains which results can be reproduced from the available files.}
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\vfill
+
+\clearpage
+\input{question}
+\input{data}
+\input{methods}
+\input{results}
+\input{discussion}
+\input{references}
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\input{appendices}
+\end{document}

@@ -1,0 +1,55 @@
+\section{Data and measurement}
+
+\subsection{Matching counties and years}
+
+I built a panel with one row for each North Carolina county in each year from 2014 through 2023. To identify the same county across files, I used its five-digit Federal Information Processing Standards (FIPS) code. I excluded records with county code 999, which group information that cannot be assigned to an individual county. The sample starts with 100 counties over ten years, or 1,000 county-years.
+
+I used two tables from the Census Bureau's Business Dynamics Statistics (BDS). The county table gives total establishments, firms, employment and official entry and exit rates. The county table by firm age identifies establishments and jobs created by new employers \citework{census2023bds}{(U.S. Census Bureau 2025)}. I needed 2013 totals to calculate the first rate in 2014. Appendix~\ref{sample} traces the records from the original extracts to the estimation sample.
+
+I matched each row to the Federal Deposit Insurance Corporation's Summary of Deposits (SOD), an annual survey of bank offices and deposits on June 30 \citework{fdic2026sod}{(FDIC 2026)}. I used branch counts from 2013 through 2022 in the main regression. The additional 2012 records let me calculate the change in branches from 2012 to 2013 for the first outcome year.
+
+The dates matter for interpreting the estimates. Census measures employment for the pay period that includes March 12. A flow labeled year $t$ covers March of $t-1$ to March of $t$ \citework{census2026methodology}{(U.S. Census Bureau 2026)}. For example, the 2023 startup rate covers March 2022 to March 2023. The main model (M2) uses June 2022 branches, three months into that period. The earlier measure (A4) uses June 2021 branches, before the period starts. I moved the economic controls back a year as well.
+
+\subsection{Counting establishments at new employers}
+
+A large county can have many more startups simply because it has more businesses. To compare counties, I divided new employer establishments by the size of the local business base at the start of the period. For county $i$ and outcome year $t$, my startup rate is
+\begin{equation}\label{rate}
+ Y_{it}=1{,}000\,\frac{A_{it}}{E_{i,t-1}} .
+\end{equation}
+Here $A_{it}$ counts establishments whose parent firm is age zero. $E_{i,t-1}$ counts all active establishments one year earlier. Using that earlier denominator keeps entrants from raising their own denominator. For example, 12 qualifying establishments in a county with 200 active establishments the year before would give a rate of 60 per 1,000.
+
+I constructed this rate from BDS counts. Census assigns each establishment the age of its parent firm, so a new firm opening two locations contributes twice. Businesses without payroll employees fall outside BDS. Applications, incorporations and the number of individual founders answer different questions.
+
+Census withheld five counts to protect confidentiality. I kept the disclosure flags and left the rates missing. Treating those counts as zero would have assigned the lowest possible startup rate to counties where the count was unknown. That left 995 observations. Matching banking data, controls and county classifications cost no further rows.
+
+I also used the official BDS establishment-entry rate, which includes expansions by existing firms. For startup job intensity I divided jobs created at new establishments of age-zero firms by county employment in the previous year and multiplied by 1,000. I avoided the entry rate within the age-zero group itself because its denominator makes it uninformative for comparing entry across counties.
+
+\subsection{Measuring branch density and local conditions}
+
+To compare banking networks in counties of different sizes, I calculated branches per 10,000 residents. For banking year $s$, the measure is
+\begin{equation}\label{density}
+ B_{is}=10{,}000\,\frac{F_{is}}{P_{is}} .
+\end{equation}
+$F_{is}$ counts full-service brick-and-mortar and retail offices (SOD service codes 11 and 12) on June 30. $P_{is}$ is county population in that year. I excluded cyber, mobile, home-banking and limited-service offices. Density can fall even when no office closes if the population grows.
+
+I chose three controls that could move with both branch density and business formation. Annual unemployment reflects local labor market conditions \citework{bls2026laus}{(U.S. Bureau of Labor Statistics 2026)}. Population captures market size even after I scale branches by residents. Personal income per person (PCPI) helps account for differences in local purchasing power. Population and nominal PCPI come from CAINC1 \citework{bea2026regional}{(U.S. Bureau of Economic Analysis 2026)}. I used natural logs for both so that the same percentage change gives the same change in the predictor in counties of any size. Year effects account for common price movements. I do not interpret nominal income growth as real income growth.
+
+A county with ten branches of one bank offers a different choice of providers from a county with ten different banks. I measured deposit concentration separately with the Herfindahl--Hirschman Index (HHI),
+\begin{equation}
+ H_{is}=10{,}000\sum_b q_{bis}^{\,2}.
+\end{equation}
+$q_{bis}$ is bank $b$'s share of deposits booked at offices in county $i$ in year $s$, expressed as a fraction. Squaring gives more weight to larger shares. One institution holding all deposits gives 10,000. Deposits may come from customers elsewhere. I left out the optional community-bank share because the files lacked a consistent classification by institution and year.
+
+I classified counties using the 2013 Rural-Urban Continuum Codes (RUCC) because they predate the outcomes \citework{usda2025rucc}{(USDA Economic Research Service 2025)}. Codes 1--3 are metro and 4--9 are nonmetro. The 2013 codes classify 54 counties as nonmetro. Seven counties switch groups in the 2023 codes, leaving 55 nonmetro counties.
+
+\subsection{What the county records show}
+
+Every county had at least one qualifying branch in each banking year. Counts changed at some point in 92 counties. Between the endpoints 88 counties lost branches, 11 had the same number and one gained branches. Density averaged 2.449 and ranged from 0.489 to 8.373. Figure~\ref{map} shows where it changed most.
+
+Across the 995 observed county-years the mean startup rate was 57.672, the median was 56.738 and the standard deviation was 18.116. The average count of 139.8 new employer establishments was much higher than the median of 52 because large metro counties accounted for many new locations. Appendix~\ref{variables} gives the distributions. Figure~\ref{trend} uses statewide totals, so counties with larger business bases carry more weight than in the county average.
+
+\medskip
+\chart{.99}{branch-density-change-map.png}{map}{Change in full-service branches per 10,000 residents, 2013--2022.}{Each county's change reflects both the number of offices and population growth. In a small county, one closure can move the ratio sharply.}
+
+\clearpage
+\chart{.94}{statewide-trends.png}{trend}{Statewide branch density and employer startup rates.}{The banking years run from 2013 to 2022 and the startup years from 2014 to 2023. The upper panel sets the June 2013 values to 100 at the 2014 outcome label. The lower panel shows startups per 1,000 previously active establishments. The statewide curves do not identify which counties drove the changes.}

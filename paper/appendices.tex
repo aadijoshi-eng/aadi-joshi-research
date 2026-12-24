@@ -1,0 +1,189 @@
+\section{Sample construction and disclosure}\label{sample}
+\subsection{From the source files to the panel}
+
+\tabtitle{A1}{Records at each step}
+{\tightrows
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Stage & Rows\\
+\midrule
+BDS county file, all states and years & 146,924\\
+North Carolina, 2013--2023, including code 999 & 1,111\\
+County totals after removing 11 residual rows & 1,100\\
+County-years in the outcome window, 2014--2023 & 1,000\\
+Matching age-zero rows & 1,000\\
+Rows lost to disclosure suppression & 5\\
+Rows lost when matching banking data, controls and RUCC & 0\\
+\midrule
+Main estimation sample & 995\\
+\bottomrule
+\end{tabular*}\par}
+\note{The original sample-flow table reports losses as negative numbers. I show the number removed. The national and pre-merge counts come from the November manuscript and its description of the 2023 BDS release. The processed panel starts at the 1,000-row stage.}
+
+The original records also describe 734,620 rows in the national BDS file by county and firm age, and 26,330 North Carolina branch records in the 2012--2022 SOD extracts. The latter cover 11 years, giving 1,100 county-year combinations before the first change is calculated. These are different counts from the 1,100 BDS denominator rows for 2013--2023.
+
+\subsection{Which observations were withheld?}
+
+\tabtitle{A2}{Missing counts of establishments at age-zero firms}
+{\tightrows
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+County FIPS & County & Outcome year & Flag & Treatment\\
+\midrule
+37029 & Camden & 2019 & D & Missing\\
+37177 & Tyrrell & 2015 & D & Missing\\
+37177 & Tyrrell & 2017 & D & Missing\\
+37177 & Tyrrell & 2021 & D & Missing\\
+37177 & Tyrrell & 2023 & D & Missing\\
+\bottomrule
+\end{tabular*}\par}
+\note{I used the \texttt{age0\_estabs} and \texttt{age0\_estabs\_flag} fields in \path{data/interim/research_panel.csv}.}
+
+I preserved each Census flag in a separate field before converting counts to numbers. D protects confidentiality when too few firms are represented. S marks a data-quality suppression, X a structural zero or missing value, and N a rate whose denominator is zero. Only D and N appear in the retained fields. All five missing startup counts carry D. I kept observed zeros in the analysis.
+
+The official entry and exit rates have their own disclosure flags. Three entry rates and two exit rates are missing, so M4 uses 997 observations and R7 uses 998. Neither regression requires a reported age-zero count.
+
+\clearpage
+\section{Variable definitions and summary statistics}\label{variables}
+\subsection{Core variables}
+\tabtitle{B1}{How I calculated the measures}
+{\small\tightrows
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.52\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}@{}}
+\toprule
+Variable & Definition and units & Source\\
+\midrule
+Startup rate & Establishments at age-zero firms per 1,000 active establishments a year earlier & Census BDS\\
+Official entry rate & Published rate of establishment entry, including new locations of older firms & Census BDS\\
+Startup job intensity & Jobs created by age-zero establishment births per 1,000 workers a year earlier & Census BDS\\
+Branch density & Full-service offices (codes 11 and 12) on June 30 per 10,000 residents & FDIC SOD and BEA\\
+Deposit HHI & Sum of squared bank shares of county deposits times 10,000, from 0 to 10,000 & FDIC SOD\\
+Unemployment & Annual average unemployment rate, percent & BLS LAUS\\
+Population, PCPI & Residents and nominal personal income per person in dollars, both logged in regressions & BEA CAINC1\\
+Nonmetro & RUCC 4--9, fixed using 2013 codes, then 2023 codes in a separate check & USDA ERS\\
+\bottomrule
+\end{tabular}\par}
+\note{The first three rows refer to outcome year $t$. Branches, deposits and controls use year $t-1$ in the main analysis. A4 moves branches and controls to $t-2$.}
+
+\subsection{County-year distributions}
+\tabtitle{B2}{Unweighted summary statistics}
+{\footnotesize\tightrows
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Measure & $N$ & Mean & SD & Median & Min & Max\\
+\midrule
+Startup rate & 995 & 57.672 & 18.116 & 56.738 & 0.000 & 173.554\\
+Age-zero establishments & 995 & 139.806 & 317.176 & 52.000 & 0.000 & 2,761.000\\
+Official entry rate & 997 & 8.983 & 2.191 & 8.848 & 2.670 & 18.533\\
+Startup job intensity & 995 & 20.271 & 13.177 & 18.036 & 0.000 & 154.175\\
+Branch density & 1,000 & 2.449 & 1.071 & 2.322 & 0.489 & 8.373\\
+Branch count & 1,000 & 22.904 & 35.788 & 12.000 & 1.000 & 249.000\\
+Deposit HHI & 1,000 & 3,056.193 & 2,065.052 & 2,253.822 & 1,170.023 & 10,000.000\\
+Unemployment & 1,000 & 5.772 & 1.886 & 5.400 & 3.100 & 15.000\\
+Population & 1,000 & 102,253 & 164,751 & 52,793 & 3,234 & 1,174,107\\
+PCPI & 1,000 & 41,148 & 8,932 & 39,435 & 25,521 & 82,059\\
+\bottomrule
+\end{tabular*}\par}
+\note{I used every available observation for each variable. SD is the sample standard deviation. The last six rows use the main model's banking years. Population and PCPI appear in their original units. The full values are in \path{data/interim/table_summary_statistics.csv}.}
+
+\clearpage
+\section{Planned regression results}\label{models}
+\subsection{Main estimates and group differences}
+\tabtitle{C1}{Estimates by outcome and metro status}
+\input{main-table}
+\note{M3a and M3c are the metro and nonmetro slopes from one regression. M3b is their difference, nonmetro minus metro. All tables report county-clustered standard errors, two-sided tests and 95\% intervals. See \path{data/interim/model_results_main.csv}.}
+
+\subsection{Robustness checks}
+\tabtitle{C2}{Planned changes to the main model}
+\input{robust-table}
+\note{R3 and R4 use branches as the unit. R5 uses the change in density. R6 uses 1,000 HHI points and R7 uses the exit rate. R9 compares consecutive years. R10 reports the log coefficient. Its incidence-rate ratio is 0.960. See \path{data/interim/model_results_robustness.csv}.}
+
+\subsection{Leaving out large counties}
+
+I ranked counties by their average population and excluded one at a time. Omitting Wake gave $-1.790$, Mecklenburg $-1.790$, Guilford $-1.809$, Forsyth $-1.811$ and Cumberland $-1.821$. Each regression used 985 county-years. Every 95\% confidence interval included zero.
+
+\clearpage
+\section{Checks added after the original estimates}\label{checks}
+
+\subsection{Exploring the population denominator}
+
+I examined these alternatives after seeing the difference between the branch-count and branch-density estimates. They address different explanations for that difference. The results are exploratory and cannot serve as independent confirmation.
+
+\tabtitle{D1}{Population and trend diagnostics}
+\input{posthoc-table}
+\note{P1 fixes each county's population at its 2013 value for the density calculation only. P2 adds a linear time trend for every county. P3 uses establishments at new employers per 10,000 residents. P4 adds the year-to-year change in log population. These November estimates match the results of \path{09b_posthoc_diagnostics.py}.}
+
+\subsection{Checks from the five-round audit}
+
+\tabtitle{D2}{Additional estimates}
+\input{audit-table}
+\note{A1 counts firms per 1,000 firms active a year earlier. A2 omits 2023. A3 omits Camden and Tyrrell, leaving 98 counties. A4 uses earlier branch counts and controls. See \path{data/interim/model_results_additional_models.csv}.}
+
+\subsection{Comparing the two timing choices}
+
+To avoid shifting across a missing year, I moved the predictors back one row within each county while all 1,000 rows were still present. I then excluded rows with missing outcomes. For A4 the 100 rows for 2014 have no earlier predictor row. All five withheld outcomes occur after 2014, leaving $900-5=895$ observations.
+
+\tabtitle{D3}{Reproduced results at six decimal places}
+{\small\tightrows
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrcr@{}}
+\toprule
+Model & Years & Coefficient & SE & 95\% CI & $N$\\
+\midrule
+M2 & 2014--2023 & $-1.822803$ & 1.809045 & $[-5.412341,1.766735]$ & 995\\
+A4 & 2015--2023 & $+2.027805$ & 1.719083 & $[-1.383228,5.438838]$ & 895\\
+\bottomrule
+\end{tabular*}\par}
+\note{Both regressions include 100 county clusters. The two slopes have the same units. The 2023 outcome uses June 2022 branches in M2 and June 2021 branches in A4. The earlier model also drops 2014.}
+
+\clearpage
+\section{Data and model checks}
+
+\subsection{Checks on the panel}
+
+I used the county code and outcome year as the key for each row. The processed file has 1,000 unique pairs, 100 counties in each year and five-digit North Carolina codes. In every row the banking year is one less than the outcome year. The five suppressed startup counts remain missing. All other startup rates agree with equation~\eqref{rate}.
+
+The original checks also covered positive denominators, recognized BDS flags, nonnegative branch counts and plausible densities. They required positive population and PCPI, unemployment between 0 and 100 percent, 1,100 FDIC county-years and complete matches for the core predictors. The November manuscript reports that these checks and the original raw-file SHA-256 comparisons passed. The missing records listed in Appendix~\ref{rep} limit what can be checked today.
+
+\subsection{What the November audit reported}
+
+The November paper describes a separate calculation of M2 using a $995\times113$ matrix. Its columns were an intercept, four continuous predictors, 99 county indicators and nine year indicators. It reports rank 113 and 100 clusters. NumPy least squares matched the branch coefficient within $4.1\times10^{-14}$. A separate calculation of the CR1 county-clustered covariance matched the standard error within $7.3\times10^{-12}$.
+
+The manuscript also describes a five-round audit of 31 estimates. It reports that the audit rebuilt the regression matrices, calculated the clustered covariance separately and fitted the Poisson model using iteratively reweighted least squares. The reported maximum absolute differences were $3.73\times10^{-14}$ for coefficients and $2.11\times10^{-9}$ for standard errors, both below the $10^{-8}$ tolerance. These figures describe the historical audit. Its original files are unavailable.
+
+\subsection{How the current check calculates uncertainty}
+
+The estimate check fits both timing models directly to the supplied panel. It combines the contributions to the slope variance within each county before adding across counties. The CR1 adjustment multiplies that variance by
+\[
+\frac{G}{G-1}\,\frac{N-1}{N-K}.
+\]
+$G$ is the number of counties, $N$ the number of observations and $K$ the number of design columns. The adjustment accounts for the finite sample. The standard error is the square root of the adjusted variance.
+
+The original code chose 2014 as the reference year before dropping incomplete rows. A4 loses 2014 but retains nine year indicators. Their sum is redundant with the county indicators. The check uses a pseudoinverse and keeps the original column count for CR1. Changing that convention could change the standard error even if the slope stayed the same.
+
+\clearpage
+\section{Reproducing the results}\label{rep}
+\subsection{What can be checked}
+
+The starting point is the processed county panel in the \href{https://github.com/aadijoshi-eng/aadi-joshi-research}{Aadi Joshi research portfolio repository}. To check \hyperlink{tab-D3}{Table D3}, run the following command from the repository root with Python and NumPy installed.
+
+\begin{quote}\ttfamily python3 scripts/research/check\_estimates.py\end{quote}
+
+The script reads \path{data/interim/research_panel.csv} and checks the two coefficients, county-clustered standard errors, sample sizes and confidence limits against the saved model tables. It writes no files. Both estimates agree with the saved results. The Atlas uses saved results to draw the map and charts.
+
+For the wider comparison, the modeling scripts read a file named \path{data/processed/nc_bank_startup_panel.csv}. In a separate copy of the project, the supplied panel can be placed at that path. Running scripts 08, 09, 09b and 09c regenerates the regression tables. The reported estimates matched at the precision shown in Appendices C and D when those scripts were rerun for this revision. This checks the calculations conditional on the panel.
+
+\subsection{What is missing}
+
+The source manifest lists the agencies and series. Only the county boundary file remains in raw form. The original API responses and their checksums are missing. The original quality control report, full model audit and independent results table are also unavailable. The November manuscript identified the latter three as
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \path{docs/quality_control_report.md}
+\item \path{docs/independent_full_model_audit.md}
+\item \path{output/tables/full_result_independent_audit.csv}
+\end{itemize}
+
+I cannot verify every step from the original downloads to the panel. Agencies may revise earlier observations. A new download and checksum would document the file retrieved today without establishing what the original file contained.
+
+\subsection{Limits on interpretation}
+
+The records show a decline in branches and allow comparisons of employer entry across counties. They do not establish how an individual closure changed access to credit or how many businesses would have started without it. They cannot resolve a metro versus nonmetro difference, cover businesses without employees or measure the entire credit market. The Poisson result does not identify a causal mechanism. This working paper makes no claim of submission, acceptance, publication or peer review.

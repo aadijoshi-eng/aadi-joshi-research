@@ -1,0 +1,32 @@
+\section{Methodology}
+
+\subsection{Comparing a county with itself}
+
+I wanted to know whether changes in branch density within a county went along with changes in its startup rate. A comparison of counties in a single year might simply reflect where cities developed. I used a linear regression with county and year fixed effects. My main model, M2, is
+\begin{equation}\label{model}
+Y_{it}=\alpha_i+\lambda_t+\beta B_{i,t-1}+\boldsymbol{\gamma}'X_{i,t-1}+\varepsilon_{it}.
+\end{equation}
+$Y_{it}$ is the startup rate in equation~\eqref{rate}. $B_{i,t-1}$ is branch density from equation~\eqref{density} with $s=t-1$. The vector $X$ contains the unemployment rate, log population and log PCPI. The three coefficients in $\boldsymbol{\gamma}$ multiply those controls and the prime denotes a transpose. The error $\varepsilon_{it}$ contains the variation in the startup rate left unexplained by the model.
+
+The county fixed effect $\alpha_i$ gives each county its own baseline. It accounts for persistent differences such as geography. The year fixed effect $\lambda_t$ accounts for changes shared by counties in year $t$. A statewide recession might affect all counties, for example, but a factory closure in one county could still affect the estimate.
+
+I estimated the equation by least squares. Holding the other terms fixed, $\beta$ gives the difference in the startup rate associated with one more branch per 10,000 residents.
+
+In a county of 100,000 people, one unit of density corresponds to ten branches at a fixed population. It would be misleading to read $\beta$ as the effect of closing one office.
+
+\subsection{Comparing metro and nonmetro counties}
+
+To test whether the association differs by metro status, I added an interaction to M2,
+\begin{equation}\label{interaction}
+Y_{it}=\alpha_i+\lambda_t+\beta B_{i,t-1}
++\theta(B_{i,t-1}D_i)+\boldsymbol{\gamma}'X_{i,t-1}+\varepsilon_{it}.
+\end{equation}
+$D_i$ equals one for a nonmetro county and zero otherwise. Since the classification stays fixed, the county effect already accounts for the baseline group difference. In this model $\beta$ is the metro slope. The nonmetro slope is $\beta+\theta$. The comparison I need is $\theta$, the nonmetro slope minus the metro slope. I calculated the uncertainty of the sum using the covariance between the two estimates.
+
+\subsection{Uncertainty and the order of the tests}
+
+One county's observations can be related across years. A weak local economy may last several years, and startup rates may vary more in some counties than in others. I clustered standard errors by county to allow for this serial correlation and unequal variance. Inference treats the 100 counties as independent clusters. Shared shocks among neighboring counties could weaken that assumption.
+
+For the main slope I used the estimate plus or minus 1.9842 times its clustered standard error. This multiplier comes from a Student $t$ distribution with 99 degrees of freedom. The resulting 95\% confidence interval describes the precision of the estimate under the model's assumptions. A wide interval can include economically important changes in either direction. It cannot tell me how much bias there is from a missing variable.
+
+I first estimated a model with only branch density and fixed effects (M1), then added the controls (M2). I kept M2 as the primary comparison. I then examined the group slopes (M3), other outcomes (M4 and M5) and the planned checks in Appendix~\ref{models}. I distinguish these from exploratory tests and the later audit in Appendix~\ref{checks}. One planned firm-rate comparison was omitted from the first run and appears as A1. I did not add a merger instrument or a machine learning model after seeing the results.

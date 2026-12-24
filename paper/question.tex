@@ -1,0 +1,49 @@
+\section{Introduction}
+
+A new business may need a loan before it has a long credit history. A banker who knows the local market might be able to judge whether a sales forecast is realistic even when a loan application gives little information about the owner. If the nearest branch closes, does it become harder to start a business with employees?
+
+When I noticed that North Carolina was losing bank branches, I wondered whether counties with larger declines were also seeing fewer new employers. North Carolina has fast-growing metropolitan counties and small towns where the next branch may be a long drive away. A single state gave me a way to compare those communities under many of the same economic conditions.
+
+The statewide figures tell two different stories. From 2013 to 2022 the number of qualifying branches fell from 2,554 to 1,998. Population grew, so the number of branches per 10,000 residents fell even faster, from 2.606 to 1.865. Meanwhile, establishments at new employer firms rose from 57.0 per 1,000 previously active establishments in 2014 to 71.6 in 2023. Startup rates moved sharply during the pandemic. Comparing the two endpoints alone would mix changes in banking with everything else that happened during those years.
+
+I used annual observations for all 100 counties to separate two comparisons. An urban county and a rural county might have different startup rates every year. My regression asks whether a county had a higher or lower startup rate in years when its branch density was unusually high for that county, after accounting for common year effects and three local economic measures.
+
+The distinction between a firm and an establishment matters here. If an existing chain opens a store, the county gains an establishment. If a new employer opens its first store, it gains an establishment \emph{and} a new employer. I used establishments belonging to firms in their first year to focus on the second kind of entry.
+
+The main estimate was negative. It became positive when I moved the banking data and controls back a year and lost the first year of observations. Both estimates were too imprecise to settle the direction of the relationship. A count model gave a statistically significant negative estimate, which I examine separately in Section~\ref{robust}.
+
+Even a precise association would leave an important question open. A bank might close a branch because it expects local demand to fall. That same outlook might discourage someone from hiring a first employee. The county data cannot separate those decisions from any effect of losing the branch itself.
+
+\section{Banking and business formation}\label{literature}
+
+\subsection{What a local lender can learn}
+
+A lender can learn from repeated contact whether a business meets its commitments or has customers who pay on time. Economists call this kind of information “soft” because it can be difficult to capture in a credit score. Proximity may make it cheaper to gather. Yet \citework{petersen2002distance}{Petersen and Rajan (2002)} found that small firms were borrowing from more distant lenders as communication became less personal and lending became more productive. A branch closure may matter less to a borrower who already works with a lender elsewhere.
+
+\citework{kerr2009democratizing}{Kerr and Nanda (2009)} used differences in when states deregulated banking to study business entry. They found more new businesses and more closures. Easier financing may allow people to try ventures that sometimes fail. Their evidence gives a reason to look at entry separately from survival. A change in banking regulation also differs from the loss of a single office.
+
+Firm age helps explain job creation even after accounting for firm size \citework{haltiwanger2013jobs}{(Haltiwanger, Jarmin, and Miranda 2013)}. \citework{decker2014entrepreneurship}{Decker et al. (2014)} describe the role of young firms in U.S. job creation and the long decline in startup activity. These studies informed my choice to distinguish new employers from additional locations of older firms. My measure does not tell me which entrants survive or grow quickly.
+
+\subsection{What earlier closure studies measured}
+
+\citework{nguyen2019local}{Nguyen (2019)} used exposure to branch consolidation after mergers as an instrument for closures during the 2000s. Nearby small-business lending fell and stayed lower, especially close to the closed office. That study used census tracts and a source of variation in closures tied to mergers. My county averages can miss a loss concentrated within a few miles.
+
+\citework{ranish2024outofsight}{Ranish, Stella, and Zhang (2024)} linked merger-related closures to restricted Longitudinal Business Database records. They found slower small-business employment growth and less entry near closures. Their entry measure comes closest to my question. I cannot isolate the same nearby businesses or identify which ones had used a particular branch.
+
+Even when credit supply changes, employment may respond little. \citework{greenstone2020shocks}{Greenstone, Mas, and Nguyen (2020)} found that predicted county lending shocks reduced loan originations when credit tightened. Their estimated employment effects were generally small and statistically insignificant. A business might switch lenders or use its own funds. A loan count and a new employer therefore measure different steps in the decision to hire.
+
+\subsection{Distance and digital banking}
+
+\citework{ahnert2024it}{Ahnert et al. (2024)} found stronger job creation at young firms in counties more exposed to banks that used more information technology. Better collateral assessment and faster processing could help explain that pattern. Technology could also help a local banker serve customers farther away.
+
+\citework{adams2025wheres}{Adams and Sherlund (2025)} measured distance at the block level. Between 2014 and 2024 the U.S. branch count fell by 19\%, while average distance to the nearest branch rose only modestly. Some communities experienced much larger losses. Closing one of two adjacent offices changes a county's count by as much as closing the only office in a town. The travel costs can be very different.
+
+Federal Reserve listening sessions documented difficulties in rural communities with long trips and few alternatives \citework{fed2019rural}{(Board of Governors of the Federal Reserve System 2019)}. I compared metro and nonmetro counties for that reason. Broadband, transportation and proximity to a city can vary considerably even within each group.
+
+\note{The studies by Ranish and colleagues, Ahnert and colleagues, and Adams and Sherlund are preliminary papers in the Federal Reserve's Finance and Economics Discussion Series. They represent their authors' views.}
+
+\subsection{The original hypothesis}
+
+I initially expected a positive association between branch density and employer startup rates. I thought it might be stronger in nonmetro counties because businesses there might have fewer alternatives to local banks. I was less confident about that part of my hypothesis. I recorded the plan internally and did not preregister it publicly.
+
+The main model pairs each startup rate with a branch count taken during the startup period. I kept the original model for comparison and report a second one that puts the branch count before that period. Neither model observes borrowers' relationships with their banks.

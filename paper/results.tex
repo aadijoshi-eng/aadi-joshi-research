@@ -1,0 +1,84 @@
+\section{Results}
+
+\subsection{Branch density and the startup rate}
+
+North Carolina lost 556 qualifying offices. Branch density fell 28.4\% statewide, but the size of that decline varied across counties. Table~\ref{selected} shows how startup rates varied with branch density after accounting for the county and year effects.
+
+\refstepcounter{table}\label{selected}
+\tabtitle{\thetable}{Selected fixed-effects estimates}
+{\small\tightrows
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrcr@{}}
+\toprule
+Outcome and model & Slope & Estimate & SE & 95\% CI & $N$\\
+\midrule
+M1 Startup rate & All & $-1.418$ & 1.866 & $[-5.121,2.285]$ & 995\\
+M2 With controls & All & $-1.823$ & 1.809 & $[-5.412,1.767]$ & 995\\
+M3 Startup rate & Metro & 1.575 & 2.921 & $[-4.220,7.370]$ & 995\\
+M3 Startup rate & Nonmetro & $-2.312$ & 1.818 & $[-5.919,1.295]$ & 995\\
+M4 Official entry rate & All & $-0.210$ & 0.222 & $[-0.650,0.230]$ & 997\\
+M5 Startup job intensity & All & $-1.223$ & 1.387 & $[-3.976,1.529]$ & 995\\
+\bottomrule
+\end{tabular*}\par}
+\note{I calculated these estimates from FDIC, Census, BEA, BLS and USDA data. Each slope is for one additional full-service branch per 10,000 residents. All models include county and year effects. M2--M5 include the three controls. Standard errors (SE) and confidence intervals (CI) use county clusters. $N$ counts county-years. The June snapshot falls inside the startup period.}
+
+Adding the controls moved the slope from $-1.418$ to $-1.823$ and barely changed the standard error. The second estimate means about 1.82 fewer startup establishments per 1,000 previously active establishments for each additional branch per 10,000 residents. The 95\% interval extends from about 5.41 fewer to 1.77 more. This range includes zero.
+
+The two-sided $p$-value for M2 is 0.316. If the true slope were zero and the model assumptions held, a test statistic at least this far from zero in either direction would be fairly common. The estimate does not meet the 5\% threshold for statistical significance. The data leave open the possibility of a meaningful association.
+
+For a sense of economic scale, the standard deviation of branch density around each county's own mean was 0.409 in the estimation sample. Multiplying the unrounded slope by this measure gives $-0.745$ startup establishments per 1,000, or $-1.29$\% of the average startup rate. Rescaling the estimate also rescales its uncertainty. I could not establish that a change of this size actually followed a closure.
+
+\subsection{Metro and nonmetro estimates}
+
+The estimated slopes had opposite signs. I tested the difference directly using equation~\eqref{interaction}. The nonmetro slope minus the metro slope was $-3.888$ (95\% CI $-9.534$ to $1.759$, $p=0.175$). I used unrounded coefficients for that subtraction. The wide interval leaves the size and even the direction of the difference uncertain.
+
+With the 2023 classifications the metro estimate was 2.368 (95\% CI $-1.499$ to 6.236) and the nonmetro estimate was $-2.462$ (95\% CI $-6.226$ to 1.302). Reclassifying seven counties did not settle whether the two slopes differ.
+
+\subsection{Other ways to measure entry}
+
+Including new locations of existing firms gave an estimated slope of $-0.210$ percentage points for the official entry rate. That outcome was available for 997 county-years. Using job creation at new employers gave an estimate of $-1.223$ jobs per 1,000 workers employed the year before. Both intervals include zero. The outcomes share the same BDS records and banking measure, so their similar signs provide little independent evidence.
+
+Figures~\ref{slopes} and~\ref{groups} show how much uncertainty remains when I change the sample, the model or the group of counties.
+
+\bigskip
+\chart{.92}{coefficient-plot.png}{slopes}{Branch-density estimates across five planned models.}{Dots show estimated changes in the startup rate per additional branch per 10,000 residents. Each horizontal line is a 95\% confidence interval. All five cross zero.}
+
+\bigskip
+\chart{.92}{metro-nonmetro-slopes.png}{groups}{Startup-rate slopes by 2013 metro status.}{Both slopes come from the same regression. The plotted intervals describe each group separately. The test of the difference uses the interaction coefficient in \hyperlink{tab-C1}{Table C1}.}
+\clearpage
+\section{Robustness checks}\label{robust}
+
+\subsection{Which choices affected the estimate?}
+
+I varied one part of the analysis at a time where possible. \hyperlink{tab-C2}{Table C2} gives the estimates and confidence intervals. I kept checks with different outcomes or units separate because their coefficients cannot be compared directly.
+
+\textbf{Years and population.} Startup rates changed sharply during the pandemic. Excluding 2020 and 2021 left 796 county-years and a slope of $-1.302$. Giving counties weight in proportion to their population put more emphasis on large counties and gave $-1.048$. First differences compare the year-to-year change in the startup rate with the change in branch density, adjusting for changes in the controls and for year effects. This requires consecutive observations. The estimate was $-3.749$ over 891 pairs. All three intervals include zero.
+
+\textbf{Counts and changes.} Replacing density with branch count gave $-0.001$ per office. Using the change in count over the preceding year gave $-0.130$ per net additional office. Using the change in density gave $-4.216$ per unit of density (95\% CI $-8.948$ to 0.517, $p=0.080$). Those last two models keep the startup rate in levels. Only the first-difference model also differences the outcome.
+
+\textbf{Controls and concentration.} Within counties, density correlated $-0.682$ with log PCPI, $0.407$ with unemployment and $-0.123$ with log population. These correlations help explain why I compared M1 with M2. Replacing density with deposit concentration gave a slope of 0.636 per 1,000 HHI points. To see whether branch density also tracked business departures, I used the official establishment-exit rate, available for 998 observations. The slope was 0.280. Neither estimate was precise.
+
+\textbf{Large counties.} I removed each of the five largest counties by average population in turn. The slopes ranged from $-1.821$ to $-1.790$ (Appendix~\ref{models}). No single county in this group accounts for the negative estimate.
+
+\subsection{A count model}
+
+The linear model asks how many units the rate changes. A Poisson regression asks how the expected count changes proportionally for a given business base. I used the same controls and fixed effects, with the log of last year's active establishments as an offset,
+\begin{equation}\label{pois}
+\log \mu_{it}=\log E_{i,t-1}+\alpha_i+\lambda_t+\beta B_{i,t-1}+\boldsymbol{\gamma}'X_{i,t-1}.
+\end{equation}
+Here $\mu_{it}$ is the expected count of establishments at new employers given the regressors. The offset has a coefficient fixed at one. Doubling the previous business base doubles the expected count if the other terms stay fixed. The coefficients are estimated anew on the log scale.
+
+The slope was $-0.0404$ (95\% CI $-0.0765$ to $-0.0043$, $p=0.028$). Exponentiating gives an incidence-rate ratio of 0.960. At a given business base, one more branch per 10,000 residents was associated with about 4\% fewer expected startup establishments. This was the only planned specification whose 95\% interval excluded zero. It ran counter to the original hypothesis. I report it as a secondary result because it depends on the model and comes from several related comparisons using the same observational data.
+
+\subsection{Exploratory checks on population}
+
+The near-zero slope for branch counts and the negative slope for density led to four checks after the original estimates were known. I asked how much the population denominator might matter. Across counties, the change in density between 2013 and 2022 correlated 0.108 with log population growth and 0.224 with the change in branch count. These correlations cannot tell us why either quantity changed.
+
+Holding the population denominator fixed at its 2013 value gave a slope of $-1.684$. Allowing each county its own linear trend gave $-5.370$, with a much wider interval. Measuring new employer establishments per 10,000 residents changed the outcome's units and gave $-0.530$. Controlling for growth in log population required an earlier observation and left 895 rows, with a slope of $-1.386$. All four intervals include zero (\hyperlink{tab-D1}{Table D1}).
+
+\subsection{Checks added during the audit}
+
+The original plan included a firm-based rate that the first run missed. When I counted new employer firms per 1,000 previously active firms, the slope was $-1.821$ (A1). Excluding the last BDS year left 896 rows and gave $-1.671$ (A2). Excluding both counties with suppressed startup counts removed their observed years too. That left 980 rows and an estimate of $-0.291$ (A3). \hyperlink{tab-D2}{Table D2} reports all four checks added during the five-round audit.
+
+While reviewing the variable definitions, I noticed that the June branch count fell inside the startup period. To test whether timing mattered, I shifted the predictors back a year within each county before excluding missing outcomes (A4). For 2023, that meant June 2021 instead of June 2022. Without an earlier row for 2014, I lost 100 observations.
+
+The A4 slope was $+2.028$ (clustered SE 1.719, 95\% CI $-1.383$ to 5.439, $p=0.241$, $N=895$). Both the dates and the sample changed. I cannot tell from this comparison alone how much of the reversal came from moving the branch count and how much came from dropping 2014.
